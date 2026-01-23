@@ -62,7 +62,7 @@ const PolicePortal = ({ onBack }) => {
           color: 'white',
           fontSize: '40px'
         }}>
-          👤
+          📋
         </div>
 
         <h1 style={{
@@ -80,7 +80,7 @@ const PolicePortal = ({ onBack }) => {
           fontSize: '14px',
           marginBottom: '40px'
         }}>
-          Access your secure complaint dashboard
+          Access and investigate complaints
         </p>
 
         <form onSubmit={handleSubmit}>
@@ -226,7 +226,7 @@ const PolicePortal = ({ onBack }) => {
             fontWeight: '600',
             marginBottom: '5px'
           }}>
-           officer.gov
+            officier@example.com
           </p>
           <p style={{ fontSize: '13px', color: '#666' }}>
             Password: any 6+ characters
