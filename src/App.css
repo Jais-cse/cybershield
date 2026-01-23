@@ -1,0 +1,5 @@
+.app-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #e0f7fa 0%, #e1f5fe 50%, #f3e5f5 100%);
+  padding: 20px;
+}
