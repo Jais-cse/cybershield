@@ -1,13 +1,15 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
-const CitizenPortal = ({ onBack }) => {
+const CitizenPortal = () => {
+  const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    
+
     if (email && password.length >= 6) {
       alert('Login successful! (This is a demo - no actual authentication)');
     } else {
@@ -22,7 +24,7 @@ const CitizenPortal = ({ onBack }) => {
   return (
     <div>
       <button
-        onClick={onBack}
+        onClick={() => navigate('/')}
         style={{
           display: 'inline-flex',
           alignItems: 'center',

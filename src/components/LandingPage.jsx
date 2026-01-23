@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
-const PortalCard = ({ emoji, bgGradient, title, subtitle, features, onNavigate }) => {
+const PortalCard = ({ emoji, bgGradient, title, subtitle, features, to }) => {
+  const navigate = useNavigate();
   const [isHovered, setIsHovered] = useState(false);
 
   return (
@@ -16,7 +18,7 @@ const PortalCard = ({ emoji, bgGradient, title, subtitle, features, onNavigate }
       }}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      onClick={onNavigate}
+      onClick={() => navigate(to)}
     >
       <div style={{
         width: '64px',
@@ -74,7 +76,7 @@ const PortalCard = ({ emoji, bgGradient, title, subtitle, features, onNavigate }
   );
 };
 
-const LandingPage = ({ onNavigate }) => {
+const LandingPage = () => {
   return (
     <main style={{ textAlign: 'center', maxWidth: '1200px', margin: '0 auto' }}>
       <div style={{
@@ -150,25 +152,25 @@ const LandingPage = ({ onNavigate }) => {
           title="Citizen Portal"
           subtitle="File complaints securely and anonymously"
           features={['Anonymous reporting', 'Document upload', 'Track status']}
-          onNavigate={() => onNavigate('citizen')}
+          to="/citizen"
         />
-        
+
         <PortalCard
           emoji="📋"
           bgGradient="linear-gradient(135deg, #5c6bc0, #3949ab)"
           title="Police Portal"
           subtitle="Access and investigate complaints"
           features={['View complaints', 'Request access', 'Update status']}
-          onNavigate={() => onNavigate('police')}
+          to="/police"
         />
-        
+
         <PortalCard
           emoji="⭐"
           bgGradient="linear-gradient(135deg, #ff9800, #f57c00)"
           title="Officials Portal"
           subtitle="Full administrative access"
           features={['All complaints', 'Analytics', 'Manage officers']}
-          onNavigate={() => onNavigate('officials')}
+          to="/officials"
         />
       </div>
     </main>

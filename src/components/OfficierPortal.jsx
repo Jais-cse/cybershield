@@ -1,15 +1,17 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
-const OfficierPortal = ({ onBack }) => {
+const OfficierPortal = () => {
+  const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    
+
     if (email && password.length >= 6) {
-      alert('Login successful! (This is a demo - no actual authentication)');
+      navigate('/officials/dashboard');
     } else {
       alert('Please enter a valid email and password (6+ characters)');
     }
@@ -22,7 +24,7 @@ const OfficierPortal = ({ onBack }) => {
   return (
     <div>
       <button
-        onClick={onBack}
+        onClick={() => navigate('/')}
         style={{
           display: 'inline-flex',
           alignItems: 'center',

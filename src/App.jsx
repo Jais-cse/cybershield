@@ -1,30 +1,30 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { Routes, Route } from 'react-router-dom';
 import './App.css';
 import Header from './components/Header';
 import LandingPage from './components/LandingPage';
 import CitizenPortal from './components/CitizenPortal';
 import PolicePortal from './components/PolicePortal';
 import OfficierPortal from './components/OfficierPortal';
+import OfficialsDashboard from './components/OfficialsDashboard';
+
+// Layout component for pages that need the header
+const MainLayout = ({ children }) => (
+  <div className="app-container">
+    <Header />
+    {children}
+  </div>
+);
 
 function App() {
-  const [currentPage, setCurrentPage] = useState('home');
-
-  const handleNavigate = (page) => {
-    setCurrentPage(page);
-  };
-
-  const handleBack = () => {
-    setCurrentPage('home');
-  };
-
   return (
-    <div className="app-container">
-      <Header />
-      {currentPage === 'home' && <LandingPage onNavigate={handleNavigate} />}
-      {currentPage === 'citizen' && <CitizenPortal onBack={handleBack} />}
-      {currentPage === 'police' && <PolicePortal onBack={handleBack} />}
-      {currentPage === 'officials' && <OfficierPortal onBack={handleBack} />}
-    </div>
+    <Routes>
+      <Route path="/" element={<MainLayout><LandingPage /></MainLayout>} />
+      <Route path="/citizen" element={<MainLayout><CitizenPortal /></MainLayout>} />
+      <Route path="/police" element={<MainLayout><PolicePortal /></MainLayout>} />
+      <Route path="/officials" element={<MainLayout><OfficierPortal /></MainLayout>} />
+      <Route path="/officials/dashboard" element={<OfficialsDashboard />} />
+    </Routes>
   );
 }
 
