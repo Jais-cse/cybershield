@@ -11,7 +11,11 @@ const PolicePortal = () => {
     e.preventDefault();
 
     if (email && password.length >= 6) {
-      alert('Login successful! (This is a demo - no actual authentication)');
+      // Store login state (optional - for future authentication)
+      localStorage.setItem('policeLoggedIn', 'true');
+
+      // ✅ REDIRECT TO POLICE DASHBOARD
+      navigate('/police/dashboard');
     } else {
       alert('Please enter a valid email and password (6+ characters)');
     }
