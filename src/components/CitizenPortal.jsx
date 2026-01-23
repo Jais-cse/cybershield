@@ -11,7 +11,8 @@ const CitizenPortal = () => {
     e.preventDefault();
 
     if (email && password.length >= 6) {
-      alert('Login successful! (This is a demo - no actual authentication)');
+      localStorage.setItem('CitizenLoggedIn', 'true');
+      navigate('/citizen/CitizenDashboard');
     } else {
       alert('Please enter a valid email and password (6+ characters)');
     }
